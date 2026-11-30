@@ -11,40 +11,68 @@
 ▣ Project Structure
 
 ```text
-```text
-Banking-Management-System/
-├── .github/
-│   └── workflows/
-├── assets/
-│   └── banner.png
-├── .gitignore
-├── account.csv
-├── LICENSE
-├── main.py
-├── README.md
-└── transaction.csv
-```
+*No explicit structure section.*
 ```
 
 ❖ Key Features
 
-- Bank account registration and initialization with unique account numbers.
-- Secure deposit and withdrawal processing with balance validation.
-- Real-time balance inquiry for registered accounts.
-- Automated ledger recording storing transaction logs and account states in CSV files (`accounts.csv` and `transactions.csv`).
-- Menu-driven console interface designed for terminal navigation.
+*List features here.*
 
 ➵ Quick Start
 
-```bash
+*Fast start instructions.*
 
 ⬢ Technologies Used
 
-- **Language:** Python 3.8+
-- **Standard Library:** `csv`, `os`, `datetime`
-- **Storage:** Local CSV files
+*List tech.*
 
 ➴ System Architecture
+
+```mermaid
+graph TD
+    subgraph CLI ["Terminal UI"]
+        Menu["Interactive<br/>Menu\\nnLoop"] --> Selection{"Operation?"}
+        Selection -- 1 --> OpCreate["Create Account"]
+        Selection -- 2 --> OpDeposit["Deposit Funds"]
+        Selection -- 3 --> OpWithdraw["Withdraw Funds"]
+        Selection -- 4 --> OpBalance["Check Balance"]
+        Selection -- 5 --> OpHistory["Transaction<br/>Histo\n\nry"]
+    end
+
+    subgraph CoreEngine ["Banking Logic"]
+        OpCreate --> ValAcct["Account\n&\nBalance<br/>Validat\nor"]
+        OpDeposit --> ValDep["Positive\nAmount<br/>\nValidator"]
+        OpWithdraw --> ValOverdraft{"Balance >=<br/>Withdrawal?"}
+        ValOverdraft -- No --> ErrFunds["Insufficient<br/>Fund\n\ns Alert"]
+        ValOverdraft -- Yes --> ExecTrans["Apply\nBalance<br/>De\nlta"]
+        OpBalance --> QueryAcct["Account<br/>Lookup"]
+        OpHistory --> QueryTrans["Filter\nTransaction<b\nr/>Ledger\n"]
+    end
+
+    subgraph LedgerStorage ["CSV Storage"]
+        ValAcct --> AcctCSV[("accounts.csv<br/>Acc\n\ntNo, Name, Bal")]
+        ExecTrans --> AcctCSV
+        ExecTrans --> TransCSV[("transactions.csv<br/\n\n>AcctNo, Type, Amt")]
+        QueryAcct --> AcctCSV
+        QueryTrans --> TransCSV
+    end
+```
+
+```mermaid
+flowchart TD
+    Start["Run python main.py"] --> Init["Initialize\nCSV<br/>S\ntorage Files"]
+    Init --> Menu["Display\nBanking<br/>\nMenu\nOptions"]
+    Menu --> Choice{"User Selects<br/>Action"}
+    Choice -- Create --> Create["Validate\n&\nSave<br/>New\nAccount"]
+    Choice -- Deposit --> Deposit["Validate\nAmount\n&<br/>Update\nBalance"]
+    Choice -- Withdraw --> Withdraw["Check\nOverdraft\n&<br/>Deduc\nt Balance"]
+    Choice -- Balance / History --> Query["Read\nAccount\nor<br/>Transa\nction\nCSV"]
+    Create --> Menu
+    Deposit --> Menu
+    Withdraw --> Menu
+    Query --> Menu
+    Choice -- Exit --> End["Exit Program"]
+```
 
 ```mermaid
 graph TD
@@ -98,7 +126,7 @@ flowchart TD
 
 ▲ Installation
 
-```bash
+*Installation steps.*
 
 ※ Developer
 
