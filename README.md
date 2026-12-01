@@ -1,10 +1,16 @@
 # ◈ Banking Management System
 
-<p align="center">   \<img src="assets/banner.png" alt="BANKING-MANAGEMENT Banner" width="100%"> \</p>
+<p align="center">   <img src="assets/banner.png" alt="BANKING-MANAGEMENT Banner" width="100%"> </p>
 
 <p align="center">   A Python-based command-line banking application for managing accounts, transactions, and balances. </p>
 
-<p align="center">   \<a href="[https://github.com/ISBANDURAHUMAN-R/Banking-Management-System/actions/workflows/ci.yml](https://github.com/ISBANDURAHUMAN-R/Banking-Management-System/actions/workflows/ci.yml)">     \<img src="[https://github.com/ISBANDURAHUMAN-R/Banking-Management-System/actions/workflows/ci.yml/badge.svg](https://github.com/ISBANDURAHUMAN-R/Banking-Management-System/actions/workflows/ci.yml/badge.svg)" alt="CI">   </a> </p>
+
+<p align="center">
+  <a href="https://github.com/ISBANDURAHUMAN-R/Banking-Management-System/actions/workflows/ci.yml">
+    <img src="https://github.com/ISBANDURAHUMAN-R/Banking-Management-System/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
+</p>
+
 
 ---
 
